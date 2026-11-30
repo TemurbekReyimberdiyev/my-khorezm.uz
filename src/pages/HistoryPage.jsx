@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play, CheckCircle, ExternalLink } from 'lucide-react';
 import { getHistoryData } from '../data/history';
@@ -52,9 +51,6 @@ export default function HistoryPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.history}</title>
-      </Helmet>
       <PageHero
         title={h.title}
         subtitle={h.subtitle}

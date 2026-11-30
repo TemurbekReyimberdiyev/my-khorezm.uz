@@ -1,5 +1,4 @@
-﻿import { Helmet } from 'react-helmet-async';
-import { useState, useMemo } from 'react';
+﻿import { useState, useMemo } from 'react';
 import { Search, Volume2 } from 'lucide-react';
 import { getDictionaryEntries } from '../data/dictionary';
 import { useLanguage } from '../hooks/useLanguage';
@@ -57,9 +56,6 @@ export default function DictionaryPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.dictionary}</title>
-      </Helmet>
       <PageHero
         title={dictText.title}
         subtitle={dictText.subtitle}

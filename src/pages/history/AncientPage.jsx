@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ZoomIn } from 'lucide-react';
@@ -213,9 +212,6 @@ export default function AncientPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.ancientKhorezm}</title>
-      </Helmet>
       <PageHero
         title={h.ancientTitle}
         subtitle={h.ancientSubtitle}

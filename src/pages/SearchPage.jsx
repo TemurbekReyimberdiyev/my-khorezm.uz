@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Search, ArrowRight } from 'lucide-react';
 import { useState, useMemo, useEffect, useRef } from 'react';
@@ -56,9 +55,6 @@ export default function SearchPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.search}</title>
-      </Helmet>
       <div className="max-w-4xl mx-auto px-4 py-8">
         <PagePathBar variant="inline" className="mb-5" />
         <h1 className="text-2xl font-bold text-[#17243B] mb-6">{sText.title}</h1>

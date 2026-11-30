@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { getGeographyData } from '../../data/geography';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -15,9 +14,6 @@ export default function ClimatePage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.climate}</title>
-      </Helmet>
       <PageHero
         title={g.climatePageTitle}
         subtitle={g.climatePageSubtitle}

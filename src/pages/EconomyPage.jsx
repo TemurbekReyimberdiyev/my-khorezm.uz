@@ -1,5 +1,4 @@
-﻿import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { CheckCircle, TrendingUp, TrendingDown } from 'lucide-react';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { getEconomyData } from '../data/economy';
@@ -70,9 +69,6 @@ export default function EconomyPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.economy}</title>
-      </Helmet>
       <PageHero
         title={ec.title}
         subtitle={ec.subtitle}

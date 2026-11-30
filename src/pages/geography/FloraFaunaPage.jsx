@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { getGeographyData } from '../../data/geography';
 import { useLanguage } from '../../hooks/useLanguage';
 import PageHero from '../../components/common/PageHero';
@@ -14,9 +13,6 @@ export default function FloraFaunaPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.floraFauna}</title>
-      </Helmet>
       <PageHero
         title={g.floraPageTitle}
         subtitle={g.floraPageSubtitle}

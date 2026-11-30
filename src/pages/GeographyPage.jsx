@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { CheckCircle, Play, Download, ArrowRight } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
@@ -45,9 +44,6 @@ export default function GeographyPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.geography}</title>
-      </Helmet>
       <PageHero
         title={g.title}
         subtitle={g.subtitle}

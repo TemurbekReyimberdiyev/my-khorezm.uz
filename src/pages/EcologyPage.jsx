@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Download, CheckCircle } from 'lucide-react';
@@ -126,9 +125,6 @@ export default function EcologyPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.ecology}</title>
-      </Helmet>
       <PageHero
         title={ec.title}
         subtitle={ec.subtitle}

@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { ArrowLeft, ZoomIn } from 'lucide-react';
 import { getRecipes } from '../data/recipes';
@@ -8,6 +7,8 @@ import Badge from '../components/common/Badge';
 import PageHero from '../components/common/PageHero';
 import Icon3D from '../components/common/Icon3D';
 import ImageLightbox from '../components/common/ImageLightbox';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export default function RecipeDetailPage() {
   const { slug } = useParams();
@@ -25,6 +26,7 @@ function RecipeDetailContent({ slug }) {
   if (!recipe) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <SeoHead title={cu.notFound} noindex />
         <h1 className="text-2xl font-bold text-[#17243B] mb-4">{cu.notFound}</h1>
         <Link to="/taomlar" className="text-[#15528B] flex items-center gap-1 justify-center">
           <ArrowLeft size={16} /> {t.common.back}
@@ -35,12 +37,33 @@ function RecipeDetailContent({ slug }) {
 
   const related = recipes.filter((r) => r.id !== recipe.id).slice(0, 3);
   const toggleCheck = (i) => setChecked((c) => (c.includes(i) ? c.filter((x) => x !== i) : [...c, i]));
+  const seoDesc = (recipe.description || `${recipe.name} — Xorazm milliy taomi retsepti`).slice(0, 160);
+  const seoCanonical = `/taomlar/${recipe.slug}`;
 
   return (
     <>
-      <Helmet>
-        <title>{recipe.name}</title>
-      </Helmet>
+      <SeoHead
+        title={`${recipe.name} — Xorazm milliy taomi retsepti`}
+        description={seoDesc}
+        keywords={`${recipe.name}, Xorazm milliy taomlari, ${recipe.category}, retsept, Xorazm oshxonasi`}
+        image={recipe.photo}
+        canonicalPath={seoCanonical}
+        breadcrumbs={[
+          { name: t.nav.home, url: `${SITE_URL}/` },
+          { name: t.nav.cuisine, url: `${SITE_URL}/taomlar` },
+          { name: recipe.name, url: `${SITE_URL}${seoCanonical}` },
+        ]}
+        structuredData={{
+          '@type': 'Recipe',
+          name: recipe.name,
+          description: seoDesc,
+          image: `${SITE_URL}${recipe.photo}`,
+          recipeCuisine: 'Khorezmian',
+          recipeCategory: recipe.category,
+          recipeIngredient: recipe.ingredients || [],
+          url: `${SITE_URL}${seoCanonical}`,
+        }}
+      />
       <PageHero
         title={recipe.name}
         subtitle={`${recipe.category} · ${recipe.cookTime} · ${recipe.servings} ${cu.servingsUnit}`}

@@ -1,5 +1,4 @@
-﻿import { Helmet } from 'react-helmet-async';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { getPersonalities } from '../data/personalities';
@@ -31,9 +30,6 @@ export default function PersonalitiesPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.personalities}</title>
-      </Helmet>
       <PageHero
         title={pText.title}
         subtitle={pText.subtitle}

@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, ArrowLeft, ZoomIn } from 'lucide-react';
 import { getAttractions } from '../data/attractions';
@@ -9,6 +8,8 @@ import PageHero from '../components/common/PageHero';
 import ImageLightbox from '../components/common/ImageLightbox';
 import Icon3D from '../components/common/Icon3D';
 import KhorezmMap from '../components/maps/KhorezmMap';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export default function AttractionDetailPage() {
   const { slug } = useParams();
@@ -26,6 +27,7 @@ function AttractionDetailContent({ slug }) {
   if (!attraction) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <SeoHead title={tur.notFound} noindex />
         <h1 className="text-2xl font-bold text-[#17243B] mb-4">{tur.notFound}</h1>
         <Link to="/turizm" className="text-[#15528B] flex items-center gap-1 justify-center">
           <ArrowLeft size={16} /> {tur.backToTourism}
@@ -38,11 +40,45 @@ function AttractionDetailContent({ slug }) {
   const facts = attraction.facts || [];
   const gallery = (attraction.gallery || [attraction.photo]).filter(Boolean);
 
+  const seoDesc = (attraction.description || `${attraction.name} — ${attraction.location}`).slice(0, 160);
+  const seoCanonical = `/turizm/${attraction.slug}`;
+
   return (
     <>
-      <Helmet>
-        <title>{attraction.name}</title>
-      </Helmet>
+      <SeoHead
+        title={`${attraction.name} — ${attraction.location}`}
+        description={seoDesc}
+        keywords={`${attraction.name}, ${attraction.location}, ${attraction.category}, Xorazm turizmi, Xiva, Ichan-Qal'a`}
+        image={attraction.photo}
+        canonicalPath={seoCanonical}
+        breadcrumbs={[
+          { name: t.nav.home, url: `${SITE_URL}/` },
+          { name: t.nav.tourism, url: `${SITE_URL}/turizm` },
+          { name: attraction.name, url: `${SITE_URL}${seoCanonical}` },
+        ]}
+        structuredData={{
+          '@type': 'TouristAttraction',
+          name: attraction.name,
+          description: seoDesc,
+          url: `${SITE_URL}${seoCanonical}`,
+          image: `${SITE_URL}${attraction.photo}`,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: attraction.location,
+            addressRegion: 'Xorazm',
+            addressCountry: 'UZ',
+          },
+          ...(attraction.coordinates
+            ? {
+                geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: attraction.coordinates.lat,
+                  longitude: attraction.coordinates.lng,
+                },
+              }
+            : {}),
+        }}
+      />
       <PageHero
         title={attraction.name}
         subtitle={`${attraction.location}${attraction.historicalPeriod ? ` · ${attraction.historicalPeriod}` : ''}`}

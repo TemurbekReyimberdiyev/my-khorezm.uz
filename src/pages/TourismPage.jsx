@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, CheckCircle } from 'lucide-react';
@@ -101,9 +100,6 @@ export default function TourismPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.tourism}</title>
-      </Helmet>
       <PageHero
         title={tur.title}
         subtitle={tur.subtitle}

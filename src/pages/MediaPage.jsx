@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Pause, ChevronLeft, ChevronRight, Download, ArrowRight, ZoomIn, X } from 'lucide-react';
@@ -159,9 +158,6 @@ export default function MediaPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.media}</title>
-      </Helmet>
       <PageHero
         title={mText.title}
         subtitle={mText.subtitle}

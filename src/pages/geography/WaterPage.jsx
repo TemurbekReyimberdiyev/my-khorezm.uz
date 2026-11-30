@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { getGeographyData } from '../../data/geography';
 import { useLanguage } from '../../hooks/useLanguage';
 import PageHero from '../../components/common/PageHero';
@@ -13,9 +12,6 @@ export default function WaterPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.waterResources}</title>
-      </Helmet>
       <PageHero
         title={g.waterPageTitle}
         subtitle={g.waterPageSubtitle}

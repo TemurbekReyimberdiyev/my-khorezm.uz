@@ -1,7 +1,7 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Castle, House, Search } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import SeoHead from '../components/common/SeoHead';
 
 export default function NotFoundPage() {
   const { t } = useLanguage();
@@ -9,9 +9,7 @@ export default function NotFoundPage() {
 
   return (
     <>
-      <Helmet>
-        <title>404 — {nf.title}</title>
-      </Helmet>
+      <SeoHead title={`404 — ${nf.title}`} description={nf.description} noindex />
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
         <div className="w-20 h-20 rounded-2xl bg-[#EFF6FF] border border-[#DCE7F2] flex items-center justify-center mx-auto mb-6">
           <Castle size={42} strokeWidth={1.8} className="text-[#0B4A6F]" aria-hidden="true" />

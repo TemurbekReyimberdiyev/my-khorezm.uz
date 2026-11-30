@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { Eye, Share2, ArrowLeft, ZoomIn } from 'lucide-react';
 import { getArticles } from '../data/articles';
@@ -8,6 +7,8 @@ import Badge from '../components/common/Badge';
 import PageHero from '../components/common/PageHero';
 import Icon3D from '../components/common/Icon3D';
 import ImageLightbox from '../components/common/ImageLightbox';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export default function ArticleDetailPage() {
   const { slug } = useParams();
@@ -25,6 +26,7 @@ function ArticleDetailContent({ slug }) {
   if (!article) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <SeoHead title={nText.notFound} noindex />
         <h1 className="text-2xl font-bold text-[#17243B] mb-4">{nText.notFound}</h1>
         <Link to="/yangiliklar" className="text-[#15528B] flex items-center gap-1 justify-center">
           <ArrowLeft size={16} /> {nText.backToNews}
@@ -43,13 +45,35 @@ function ArticleDetailContent({ slug }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const shortTitle = article.title.length > 36 ? `${article.title.slice(0, 35).trim()}…` : article.title;
+  const seoDesc = (article.excerpt || article.content || article.title).slice(0, 160);
+  const seoCanonical = `/yangiliklar/${article.slug}`;
 
   return (
     <>
-      <Helmet>
-        <title>{shortTitle}</title>
-      </Helmet>
+      <SeoHead
+        title={article.title}
+        description={seoDesc}
+        keywords={`${article.category}, Xorazm yangiliklari, ${article.title.slice(0, 60)}, my-khorezm.uz`}
+        image={article.photo}
+        canonicalPath={seoCanonical}
+        type="article"
+        breadcrumbs={[
+          { name: t.nav.home, url: `${SITE_URL}/` },
+          { name: t.nav.news, url: `${SITE_URL}/yangiliklar` },
+          { name: article.title, url: `${SITE_URL}${seoCanonical}` },
+        ]}
+        structuredData={{
+          '@type': 'NewsArticle',
+          headline: article.title,
+          description: seoDesc,
+          image: `${SITE_URL}${article.photo}`,
+          datePublished: article.date,
+          dateModified: article.date,
+          author: { '@type': 'Organization', name: 'my-khorezm.uz' },
+          publisher: { '@id': `${SITE_URL}/#organization` },
+          mainEntityOfPage: `${SITE_URL}${seoCanonical}`,
+        }}
+      />
       <PageHero
         title={article.title}
         subtitle={`${article.category} · ${article.date}`}

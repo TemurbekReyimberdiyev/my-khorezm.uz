@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState, useRef, useEffect } from 'react';
 import { Bot, Send, User } from 'lucide-react';
 import { getSuggestedQuestions, getAiReply } from '../data/aiResponses';
@@ -41,9 +40,6 @@ export default function AIAssistantPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.aiAssistant}</title>
-      </Helmet>
       <div className="max-w-4xl mx-auto px-4 py-6 h-[calc(100vh-9rem)] flex flex-col">
         <PagePathBar variant="inline" className="mb-4" />
         <div className="bg-white border border-[#E5EAF0] rounded-2xl p-4 mb-4 flex items-center gap-3">

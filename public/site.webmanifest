@@ -1,0 +1,22 @@
+{
+  "name": "my-khorezm.uz — Xorazm viloyati raqamli ensiklopediyasi",
+  "short_name": "my-khorezm.uz",
+  "description": "Xorazm tarixi, tumanlari, Xiva, Urganch, turizm, geografiya, madaniyat va zamonaviy hayot haqida rasmiy raqamli portal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#0B4A6F",
+  "lang": "uz",
+  "icons": [
+    {
+      "src": "/favicon.png?v=2",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

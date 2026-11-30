@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ChevronRight, LayoutGrid, List } from 'lucide-react';
@@ -85,9 +84,6 @@ export default function DistrictsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.districts}</title>
-      </Helmet>
       <PageHero
         title={dText.title}
         subtitle={dText.subtitle}

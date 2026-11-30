@@ -1,5 +1,4 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { ArrowLeft, CheckCircle, ZoomIn } from 'lucide-react';
 import { getDistricts } from '../data/districts';
@@ -9,6 +8,8 @@ import PageHero from '../components/common/PageHero';
 import ImageLightbox from '../components/common/ImageLightbox';
 import Icon3D from '../components/common/Icon3D';
 import KhorezmMap from '../components/maps/KhorezmMap';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export default function DistrictDetailPage() {
   const { slug } = useParams();
@@ -28,6 +29,7 @@ function DistrictDetailContent({ slug }) {
   if (!district) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <SeoHead title={dText.notFound} description={dText.notFoundDesc} noindex />
         <h1 className="text-2xl font-bold text-[#17243B] mb-4">{dText.notFound}</h1>
         <p className="text-sm text-[#66758A] mb-6">{dText.notFoundDesc}</p>
         <Link
@@ -71,11 +73,40 @@ function DistrictDetailContent({ slug }) {
     );
   };
 
+  const seoDesc = `${district.name} (${district.center}) — aholisi ${district.population}, maydoni ${district.area}. ${district.description || ''}`.slice(0, 160);
+  const seoCanonical = `/tumanlar/${district.slug}`;
+
   return (
     <>
-      <Helmet>
-        <title>{district.name}</title>
-      </Helmet>
+      <SeoHead
+        title={`${district.name} — aholisi, maydoni va ma'lumotlari`}
+        description={seoDesc}
+        keywords={`${district.name}, ${district.center}, Xorazm viloyati, Xorazm tumanlari, ${district.slug}, my-khorezm.uz`}
+        image={district.photo}
+        canonicalPath={seoCanonical}
+        breadcrumbs={[
+          { name: t.nav.home, url: `${SITE_URL}/` },
+          { name: t.nav.districts, url: `${SITE_URL}/tumanlar` },
+          { name: district.name, url: `${SITE_URL}${seoCanonical}` },
+        ]}
+        structuredData={{
+          '@type': district.typeKey === 'city' ? 'City' : 'AdministrativeArea',
+          name: district.name,
+          description: seoDesc,
+          url: `${SITE_URL}${seoCanonical}`,
+          image: `${SITE_URL}${district.photo}`,
+          containedInPlace: { '@id': `${SITE_URL}/#khorezm-region` },
+          ...(district.coordinates
+            ? {
+                geo: {
+                  '@type': 'GeoCoordinates',
+                  latitude: district.coordinates[0],
+                  longitude: district.coordinates[1],
+                },
+              }
+            : {}),
+        }}
+      />
       <PageHero
         title={district.name}
         subtitle={`${district.center} · ${district.population} · ${district.area}`}

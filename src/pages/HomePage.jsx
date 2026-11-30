@@ -1,5 +1,3 @@
-import { Helmet } from 'react-helmet-async';
-import { useLanguage } from '../hooks/useLanguage';
 import HeroCarousel from '../components/homepage/HeroCarousel';
 import CategoryGrid from '../components/homepage/CategoryGrid';
 import StatisticsSection from '../components/homepage/StatisticsSection';
@@ -11,13 +9,8 @@ import LatestArticles from '../components/homepage/LatestArticles';
 import NewsletterBanner from '../components/homepage/NewsletterBanner';
 
 export default function HomePage() {
-  const { t } = useLanguage();
   return (
     <>
-      <Helmet>
-        <title>{t.nav.home}</title>
-        <meta name="description" content={t.metaDescription} />
-      </Helmet>
       <HeroCarousel />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <CategoryGrid />

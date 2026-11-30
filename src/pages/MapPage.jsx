@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState, useMemo, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Landmark, Waves, ArrowRight, X, Layers } from 'lucide-react';
@@ -133,9 +132,6 @@ export default function MapPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.map}</title>
-      </Helmet>
 
       <div className="flex flex-col md:flex-row md:h-[calc(100vh-8rem)] bg-[#F7F9FC]">
         {/* Interactive GIS Map Area (first on mobile with concrete height for immediate usability) */}

@@ -1,11 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { ArrowLeft, CheckCircle } from 'lucide-react';
 import { getPersonalities } from '../data/personalities';
 import { useLanguage } from '../hooks/useLanguage';
 import Badge from '../components/common/Badge';
 import PagePathBar from '../components/common/PagePathBar';
 import Icon3D from '../components/common/Icon3D';
+import SeoHead from '../components/common/SeoHead';
+import { SITE_URL } from '../data/seo';
 
 export default function PersonalityDetailPage() {
   const { slug } = useParams();
@@ -16,6 +17,7 @@ export default function PersonalityDetailPage() {
   if (!person) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-24 text-center">
+        <SeoHead title={pText.notFound} noindex />
         <h1 className="text-2xl font-bold text-[#17243B] mb-4">{pText.notFound}</h1>
         <Link to="/shaxslar" className="text-[#15528B] flex items-center gap-1 justify-center">
           <ArrowLeft size={16} /> {t.common.back}
@@ -24,11 +26,33 @@ export default function PersonalityDetailPage() {
     );
   }
 
+  const seoDesc = (person.shortBio || person.fullBio || `${person.name} (${person.years}) — ${person.role}`).slice(0, 160);
+  const seoCanonical = `/shaxslar/${person.slug}`;
+
   return (
     <>
-      <Helmet>
-        <title>{person.name}</title>
-      </Helmet>
+      <SeoHead
+        title={`${person.name} (${person.years}) — ${person.role}`}
+        description={seoDesc}
+        keywords={`${person.name}, ${person.fullName || ''}, ${person.role}, Xorazm allomalari, Xorazm tarixi`}
+        image={person.photo}
+        canonicalPath={seoCanonical}
+        type="profile"
+        breadcrumbs={[
+          { name: t.nav.home, url: `${SITE_URL}/` },
+          { name: t.nav.personalities, url: `${SITE_URL}/shaxslar` },
+          { name: person.name, url: `${SITE_URL}${seoCanonical}` },
+        ]}
+        structuredData={{
+          '@type': 'Person',
+          name: person.fullName || person.name,
+          alternateName: person.name,
+          description: seoDesc,
+          jobTitle: person.role,
+          image: `${SITE_URL}${person.photo}`,
+          url: `${SITE_URL}${seoCanonical}`,
+        }}
+      />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <PagePathBar variant="inline" className="mb-6" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

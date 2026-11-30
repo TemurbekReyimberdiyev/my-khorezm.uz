@@ -1,5 +1,4 @@
-﻿import { Helmet } from 'react-helmet-async';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { getRecipes } from '../data/recipes';
@@ -27,9 +26,6 @@ export default function CuisinePage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.cuisine}</title>
-      </Helmet>
       <PageHero
         title={cu.title}
         subtitle={cu.subtitle}

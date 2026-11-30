@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import Hls from 'hls.js';
 import {
   Tv,
@@ -434,9 +433,6 @@ export default function TvRadioPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{tr.breadcrumbCurrent}</title>
-      </Helmet>
 
       <PageHero
         title={tr.title}

@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { CheckCircle } from 'lucide-react';
 import { getGeographyData } from '../../data/geography';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -12,9 +11,6 @@ export default function SoilPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.soil}</title>
-      </Helmet>
       <PageHero
         title={g.soilPageTitle}
         subtitle={g.soilPageSubtitle}

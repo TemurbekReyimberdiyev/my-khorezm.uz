@@ -1,5 +1,4 @@
 ﻿import { useState, useEffect, useMemo } from 'react';
-import { Helmet } from 'react-helmet-async';
 import {
   MapPin,
   Users,
@@ -455,9 +454,6 @@ export default function EducationPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{ed.title}</title>
-      </Helmet>
       <PageHero
         title={ed.title}
         subtitle={ed.subtitle}

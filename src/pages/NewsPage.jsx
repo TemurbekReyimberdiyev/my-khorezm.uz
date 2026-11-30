@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Eye, Play } from 'lucide-react';
@@ -97,9 +96,6 @@ export default function NewsPage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.news}</title>
-      </Helmet>
       <PageHero
         title={nText.title}
         subtitle={nText.subtitle}

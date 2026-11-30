@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, ZoomIn } from 'lucide-react';
@@ -129,9 +128,6 @@ export default function KhivaKhanatePage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.khivaKhanate}</title>
-      </Helmet>
       <PageHero
         title={h.khanateTitle}
         subtitle={h.khanateSubtitle}

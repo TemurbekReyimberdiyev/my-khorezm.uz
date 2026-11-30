@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, ChevronUp, Play } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -142,9 +141,6 @@ export default function CulturePage() {
 
   return (
     <>
-      <Helmet>
-        <title>{t.nav.culture}</title>
-      </Helmet>
       <PageHero
         title={cText.title}
         subtitle={cText.subtitle}
